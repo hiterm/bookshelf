@@ -1,7 +1,7 @@
 import { TextInput } from "@mantine/core";
+import { useDebouncedCallback } from "@mantine/hooks";
 import { Column } from "@tanstack/react-table";
 import { useEffect, useState } from "react";
-import { useDebouncedEffect } from "../../components/hooks/useDebouncedEffect";
 import { bookTableFeatures } from "./bookTable";
 import { Book } from "./entity/Book";
 
@@ -12,33 +12,30 @@ export type StringFilterProps = {
 export const StringFilter = ({
   column,
 }: StringFilterProps): React.JSX.Element => {
-  const initial = column.getFilterValue();
-  const [value, setValue] = useState(
-    typeof initial === "string" ? initial : "",
-  );
-
-  useDebouncedEffect(
-    () => {
-      column.setFilterValue(value);
-    },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [value],
-    1000,
-  );
-
   const filterValue = column.getFilterValue();
+  const [value, setValue] = useState(
+    typeof filterValue === "string" ? filterValue : "",
+  );
+
+  const applyFilter = useDebouncedCallback((nextValue: string) => {
+    column.setFilterValue(nextValue);
+  }, 1000);
+
   useEffect(() => {
+    applyFilter.cancel();
     // Keep the debounced input in sync with externally-driven URL changes,
     // including resets and browser navigation.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setValue(typeof filterValue === "string" ? filterValue : "");
-  }, [filterValue]);
+  }, [applyFilter, filterValue]);
 
   return (
     <TextInput
       value={value}
       onChange={(event) => {
-        setValue(event.target.value);
+        const nextValue = event.currentTarget.value;
+        setValue(nextValue);
+        applyFilter(nextValue);
       }}
     />
   );

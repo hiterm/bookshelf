@@ -648,6 +648,38 @@ describe("BookList pagination", () => {
 });
 
 describe("BookList pending string filters", () => {
+  test("applies only the latest title one second after the last input", async () => {
+    try {
+      const { router } = await renderBookList({}, testBooks, true);
+      const input = within(screen.getByTestId("filter-title")).getByRole(
+        "textbox",
+      );
+
+      fireEvent.change(input, { target: { value: "書籍1" } });
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(500);
+      });
+      fireEvent.change(input, { target: { value: "書籍2" } });
+      expect(input).toHaveValue("書籍2");
+
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(999);
+      });
+      expect(router.state.location.search.columnFilters).toBeUndefined();
+
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(1);
+      });
+      expect(router.state.location.search.columnFilters).toEqual([
+        { id: "title", value: "書籍2" },
+      ]);
+      expect(screen.getByText("テスト書籍2")).toBeInTheDocument();
+      expect(screen.queryByText("テスト書籍1")).not.toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   test.each(["back", "forward"] as const)(
     "history %s supersedes a pending title edit",
     async (direction) => {
