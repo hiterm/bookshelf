@@ -44,11 +44,11 @@ jobs:
             --force
       - name: Generate GitHub App token
         id: app-token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: ${{ vars.BOOKSHELF_DELIVERY_APP_CLIENT_ID }}
           private-key: ${{ secrets.BOOKSHELF_DELIVERY_APP_PRIVATE_KEY }}
       - name: Run tagpr
-        uses: Songmu/tagpr@0c4eb5a3b0862693702acea436a7c68bd586530d # v1.21.2
+        uses: Songmu/tagpr@73186501bab29a71f1a712b7b2268ee84ba29ed4 # v1.22.1
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
