@@ -45,10 +45,10 @@
     "zod": "4.6.6"
   },
   "devDependencies": {
-    "@graphql-codegen/cli": "7.4.6",
-    "@graphql-codegen/typescript": "6.1.2",
-    "@graphql-codegen/typescript-graphql-request": "7.1.0",
-    "@graphql-codegen/typescript-operations": "6.1.10",
+    "@graphql-codegen/cli": "8.0.0",
+    "@graphql-codegen/typescript": "7.0.2",
+    "@graphql-codegen/typescript-graphql-request": "8.0.2",
+    "@graphql-codegen/typescript-operations": "7.0.5",
     "@graphql-tools/schema": "11.0.10",
     "@playwright/test": "1.64.0",
     "@tanstack/react-router-devtools": "1.167.2",
