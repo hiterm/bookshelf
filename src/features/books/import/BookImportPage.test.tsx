@@ -246,6 +246,7 @@ describe("BookImportPage", () => {
       target: { value: "2026-04-25" },
     });
     expect(screen.getByText("インポート対象: 0")).toBeInTheDocument();
+    expect(screen.getByText("表示中: 1")).toBeInTheDocument();
     // The mobile action bar is hidden at the jsdom viewport width
     // (hiddenFrom="md"), so query it as a hidden element.
     expect(
