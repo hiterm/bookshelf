@@ -204,7 +204,9 @@ describe("AuthorEdit", () => {
       pending.reject(new Error("update failed"));
       await pending.promise.catch(() => undefined);
     });
-    await waitFor(() => expect(save).toBeEnabled());
+    await waitFor(() => {
+      expect(save).toBeEnabled();
+    });
     expect(input).toHaveValue("更新された著者");
     await userEvent.click(save);
     await waitFor(() => {
