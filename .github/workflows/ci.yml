@@ -44,6 +44,7 @@ jobs:
         env:
           NO_COLOR: "1"
         run: |
+          set -o pipefail
           coverage_output="${RUNNER_TEMP}/vitest-coverage.txt"
           pnpm run test:coverage | tee "$coverage_output"
           {
