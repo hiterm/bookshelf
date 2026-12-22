@@ -1,4 +1,4 @@
-import { DependencyList, EffectCallback, useEffect, useRef } from "react";
+import { DependencyList, EffectCallback, useEffect } from "react";
 
 // https://dev.to/rajeshroyal/how-to-make-a-custom-debounce-hook-in-react-js-4gcc
 export const useDebouncedEffect = (
@@ -6,15 +6,9 @@ export const useDebouncedEffect = (
   deps: DependencyList,
   delay: number,
 ): void => {
-  const effectRef = useRef(effect);
-
-  useEffect(() => {
-    effectRef.current = effect;
-  }, [effect]);
-
   // oxlint-disable react/exhaustive-effect-dependencies, react-hooks/exhaustive-deps -- deps is the caller-provided dependency list
   useEffect(() => {
-    const handler = setTimeout(() => effectRef.current(), delay);
+    const handler = setTimeout(() => effect(), delay);
 
     return () => {
       clearTimeout(handler);
