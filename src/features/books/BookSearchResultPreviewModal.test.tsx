@@ -80,9 +80,9 @@ test("closing clears details before reopening a result without an ISBN", async (
       <BookSearchResultPreviewModal {...props} opened={false} />
     </MantineProvider>,
   );
-  await waitFor(() =>
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
-  );
+  await waitFor(() => {
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
   rerender(
     <MantineProvider>
       <BookSearchResultPreviewModal
