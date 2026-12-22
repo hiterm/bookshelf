@@ -121,9 +121,9 @@ test("retains author registration input and reports a failed attempt once before
   });
   const register = screen.getByRole("button", { name: "登録" });
   fireEvent.click(register);
-  await waitFor(() =>
-    expect(screen.getByText("著者の登録に失敗しました")).toBeInTheDocument(),
-  );
+  await waitFor(() => {
+    expect(screen.getByText("著者の登録に失敗しました")).toBeInTheDocument();
+  });
   expect(screen.getByRole("textbox", { name: "名前" })).toHaveValue(
     "Retry author",
   );
