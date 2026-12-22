@@ -110,11 +110,11 @@ async function setup(): Promise<{
   );
   const lookup = await screen.findByRole("dialog", { name: "書籍を検索" });
   await user.click(within(lookup).getByRole("button", { name: "選択" }));
-  await waitFor(() =>
+  await waitFor(() => {
     expect(
       screen.queryByRole("dialog", { name: "書籍を検索" }),
-    ).not.toBeInTheDocument(),
-  );
+    ).not.toBeInTheDocument();
+  });
   await user.type(within(dialog).getByLabelText("購入日"), "2026-09-28");
   const submit = within(dialog).getByRole("button", { name: "追加" });
   return {
@@ -193,7 +193,9 @@ test("conflict refreshes and replaces pending authors without automatically savi
       });
       await refresh.promise;
     });
-    await waitFor(() => expect(submit).toBeEnabled());
+    await waitFor(() => {
+      expect(submit).toBeEnabled();
+    });
     expect(notify.mock.calls.at(-1)?.[0].message).toContain(
       "書籍はまだ保存されていません",
     );
