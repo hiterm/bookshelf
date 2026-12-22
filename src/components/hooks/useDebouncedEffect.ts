@@ -6,12 +6,13 @@ export const useDebouncedEffect = (
   deps: DependencyList,
   delay: number,
 ): void => {
+  // oxlint-disable react/exhaustive-effect-dependencies, react-hooks/exhaustive-deps -- deps is the caller-provided dependency list
   useEffect(() => {
     const handler = setTimeout(() => effect(), delay);
 
     return () => {
       clearTimeout(handler);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [...deps, delay]);
+  // oxlint-enable react/exhaustive-effect-dependencies, react-hooks/exhaustive-deps
 };
