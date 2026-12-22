@@ -231,8 +231,29 @@ describe("BookImportPage", () => {
     expect(screen.getByText("インポート対象: 0")).toBeInTheDocument();
     expect(screen.getByText("対象 0冊")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "プレビュー" })).toBeDisabled();
+  });
+
+  test("disables the mobile preview button when there are no import targets", async () => {
+    render(<BookImportPage />, { wrapper });
+    await upload();
+    fireEvent.change(screen.getByLabelText("購入日（指定日以降）"), {
+      target: { value: "2026-04-24" },
+    });
+    await userEvent.click(
+      screen.getByRole("checkbox", { name: "購入日後の本をインポート" }),
+    );
+    fireEvent.change(screen.getByLabelText("購入日（指定日以降）"), {
+      target: { value: "2026-04-25" },
+    });
+    expect(screen.getByText("インポート対象: 0")).toBeInTheDocument();
+    expect(screen.getByText("表示中: 1")).toBeInTheDocument();
+    // The mobile action bar is hidden at the jsdom viewport width
+    // (hiddenFrom="md"), so query it as a hidden element.
     expect(
-      screen.getByRole("button", { name: "プレビュー（モバイル固定）" }),
+      screen.getByRole("button", {
+        name: "プレビュー（モバイル固定）",
+        hidden: true,
+      }),
     ).toBeDisabled();
   });
 
