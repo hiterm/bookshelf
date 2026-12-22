@@ -81,11 +81,11 @@ test("handles user registration failure once and allows a successful retry", asy
   renderRoot();
   const register = screen.getByRole("button", { name: "Register user" });
   fireEvent.click(register);
-  await waitFor(() =>
+  await waitFor(() => {
     expect(
       screen.getByText("ユーザーの登録に失敗しました"),
-    ).toBeInTheDocument(),
-  );
+    ).toBeInTheDocument();
+  });
   expect(showNotification).toHaveBeenCalledTimes(1);
   expect(screen.getAllByRole("alert")).toHaveLength(1);
   expect(register).toBeEnabled();

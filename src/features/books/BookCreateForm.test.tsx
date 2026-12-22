@@ -198,9 +198,9 @@ test("autofill submits normalized unique authors and reuses existing IDs", async
   await user.click(screen.getByRole("button", { name: "検索して自動入力" }));
   const dialog = await screen.findByRole("dialog", { name: "書籍を検索" });
   await user.click(within(dialog).getByRole("button", { name: "選択" }));
-  await waitFor(() =>
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
-  );
+  await waitFor(() => {
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
   await user.click(screen.getByRole("button", { name: "送信" }));
   expect(onSubmit).toHaveBeenCalledTimes(1);
   expect(onSubmit.mock.calls[0][0]).toEqual({

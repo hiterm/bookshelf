@@ -109,7 +109,9 @@ test("sends new author names with update and blocks repeated submits", async () 
     update.resolve({});
     await update.promise;
   });
-  await waitFor(() => expect(save).toBeEnabled());
+  await waitFor(() => {
+    expect(save).toBeEnabled();
+  });
 });
 
 test("failure keeps pending author and edited values for retry", async () => {
@@ -156,7 +158,9 @@ test("keeps submission locked during recovery and requires confirmation before r
     recovery.resolve(true);
     await recovery.promise;
   });
-  await waitFor(() => expect(save).toBeEnabled());
+  await waitFor(() => {
+    expect(save).toBeEnabled();
+  });
   expect(updateBook).toHaveBeenCalledTimes(1);
   expect(reportError).not.toHaveBeenCalled();
   expect(navigate).not.toHaveBeenCalled();
