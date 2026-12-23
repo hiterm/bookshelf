@@ -1,5 +1,26 @@
 # Changelog
 
+## [v2.18.11](https://github.com/hiterm/bookshelf/compare/v2.18.10...v2.18.11) - 2026-12-23
+
+### Other Changes
+- Update github-actions non-major by @renovate[bot] in https://github.com/hiterm/bookshelf/pull/424
+- Update MSW to 3.0.12 by @github-actions[bot] in https://github.com/hiterm/bookshelf/pull/437
+- Update dependency @graphql-tools/schema to v11 by @renovate[bot] in https://github.com/hiterm/bookshelf/pull/425
+- Update dependency oxfmt to v0.83.0 by @renovate[bot] in https://github.com/hiterm/bookshelf/pull/390
+- Fix piped test failure handling by @hiterm in https://github.com/hiterm/bookshelf/pull/440
+- Split mobile preview button assertion into its own test by @hiterm in https://github.com/hiterm/bookshelf/pull/441
+- Update dependency jsdom to v31 by @renovate[bot] in https://github.com/hiterm/bookshelf/pull/431
+- Update bookshelf-api to 2.17.8 by @hiterm-bookshelf-delivery[bot] in https://github.com/hiterm/bookshelf/pull/442
+- Update Node.js to v24.24.0 by @renovate[bot] in https://github.com/hiterm/bookshelf/pull/423
+- Update dependency vite-plugin-checker to v1 by @renovate[bot] in https://github.com/hiterm/bookshelf/pull/438
+- Wrap waitFor assertions in blocks for jest-dom v8 by @hiterm in https://github.com/hiterm/bookshelf/pull/444
+- Update graphqlcodegenerator monorepo (major) by @renovate[bot] in https://github.com/hiterm/bookshelf/pull/439
+- Fix useDebouncedEffect lint for oxlint 1.98 by @hiterm in https://github.com/hiterm/bookshelf/pull/445
+- Update bookshelf-api to 2.17.9 by @hiterm-bookshelf-delivery[bot] in https://github.com/hiterm/bookshelf/pull/447
+- Update dependency @testing-library/jest-dom to v8 by @renovate[bot] in https://github.com/hiterm/bookshelf/pull/436
+- Fix demo mode with auth0-react 2.32 by @hiterm in https://github.com/hiterm/bookshelf/pull/448
+- Update npm non-major by @renovate[bot] in https://github.com/hiterm/bookshelf/pull/421
+
 ## [v2.18.10](https://github.com/hiterm/bookshelf/compare/v2.18.9...v2.18.10) - 2026-12-22
 
 ### Other Changes
