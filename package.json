@@ -27,7 +27,7 @@
     "integration:down": "bash scripts/integration-down.sh"
   },
   "dependencies": {
-    "@auth0/auth0-react": "2.28.2",
+    "@auth0/auth0-react": "2.32.0",
     "@mantine/core": "9.7.2",
     "@mantine/form": "9.7.2",
     "@mantine/hooks": "9.7.2",
