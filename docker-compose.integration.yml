@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:15@sha256:6eb0add3b77c081df18aa518ce43df58fdcc40f2e6d868a6fd08038dc7acd425
+    image: postgres:18@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
     network_mode: host
     environment:
       POSTGRES_USER: bookshelf
